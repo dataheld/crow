@@ -41,7 +41,7 @@ Imports:
     purrr,
     R6,
     rlang,
-    shiny,
+    shiny (>= 1.6.0),
     shinytest2,
     showimage,
     testthat,
