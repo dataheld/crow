@@ -1,7 +1,7 @@
 ---
 name: add-shiny-module
 description: Add a shiny module to an R package the crow way, with foo_ui, foo_server and a foo_app testbed from crow::module2app(), testServer() tests covering all server logic, and shinytest2 screenshots of the interaction inserted into the docs. Use when creating or restructuring a shiny module in an R package.
-compatibility: Requires R, an R package with testthat 3e, and the R packages crow, shiny, shinytest2 and pkgload. Screenshots need Chrome.
+compatibility: Requires R, an R package with testthat 3e, and the R packages crow, shiny (1.6.0 or later), shinytest2 and pkgload. Screenshots need Chrome.
 ---
 
 # Adding a shiny module
@@ -76,11 +76,69 @@ and its nested parent `x_counter_button`.
   never a writable `shiny::reactiveVal()`:
   wrap it, e.g. `shiny::reactive(count())`.
   Return `NULL` only if the module has no output for its caller.
+- Only read reactive arguments, even if they are writable.
+  To give the caller a value, return it.
 - Compose modules by calling the child's `bar_server(id = "bar", ...)`
   in the server and `bar_ui(ns("bar"))` in the UI.
 - `input$x` is not a reactive.
   Wrap it to pass it to a module:
   `bar_server("bar", x = shiny::reactive(input$x))`.
+
+### Reactive graph
+
+Declare what each value is computed from,
+and let shiny track the dependencies.
+Do not subscribe to events to push values from one place to another.
+[Mastering Shiny, chapters 13 to 16](https://mastering-shiny.org/reactive-motivation.html)
+explain the reactive graph.
+
+- Compute each value that derives from other values
+  with `shiny::reactive()` or a render function.
+  Do not compute it in an observer that writes it to a
+  `shiny::reactiveVal()` or `shiny::reactiveValues()`
+  ([16.4](https://mastering-shiny.org/reactivity-components.html#anti-patterns)).
+  Such an observer runs also when no output needs the value,
+  ends the session on an error instead of passing the error to the outputs,
+  and hides the dependency from the graph.
+- Use observers only for side effects outside the graph,
+  such as `shiny::updateSelectInput()`, `shiny::showNotification()`,
+  or writes to a file or database,
+  and for state that no reactive expression can compute (see below).
+  Create observers and outputs only at the top level of the module server,
+  never inside an observer, a reactive or a render function
+  ([15.3](https://mastering-shiny.org/reactivity-objects.html#observers-details)).
+- Keep state in a `shiny::reactiveVal()`
+  only if it does not derive from the current values of the inputs,
+  such as a count that accumulates over clicks,
+  or one value that several events set
+  ([16.3](https://mastering-shiny.org/reactivity-components.html#case-studies)).
+  Write it from as few observers as possible.
+- To compute or act only when an event occurs, such as a click,
+  bind the reactive, observer or render function to that event,
+  e.g. `shiny::reactive(...) |> shiny::bindEvent(input$go)`.
+  `shiny::bindEvent()` does what `shiny::eventReactive()`
+  and `shiny::observeEvent()` do
+  ([15.4.2](https://mastering-shiny.org/reactivity-objects.html#observeevent-and-eventreactive)),
+  and also applies to render functions and works with `shiny::bindCache()`.
+  Shiny recommends it since version 1.6.0.
+- Read an input only where its value is used,
+  such as in one branch of an `if`:
+  a reactive depends on each value that it reads
+  ([14.5](https://mastering-shiny.org/reactive-graph.html#dynamism)).
+- Stop a computation that lacks a value with `shiny::req()`,
+  or with `shiny::validate()` to tell the user why.
+  The dependent outputs then stop and the session continues
+  ([15.2.1](https://mastering-shiny.org/reactivity-objects.html#errors)).
+- Use shiny's tools for time and cost, not timers in observers:
+  `shiny::debounce()` or `shiny::throttle()` for inputs that change fast,
+  `shiny::bindCache()` for expensive values,
+  and `shiny::reactivePoll()` or `shiny::reactiveFileReader()` for data
+  outside the app
+  ([15.5](https://mastering-shiny.org/reactivity-objects.html#timed-invalidation-adv)).
+
+Review the reactlog of the module (see below):
+each observer that writes a reactive value must keep state
+that no reactive expression can compute.
 
 ### UI
 
