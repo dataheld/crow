@@ -87,58 +87,32 @@ and its nested parent `x_counter_button`.
 ### Reactive graph
 
 Declare what each value is computed from,
-and let shiny track the dependencies.
-Do not subscribe to events to push values from one place to another.
-[Mastering Shiny, chapters 13 to 16](https://mastering-shiny.org/reactive-motivation.html)
-explain the reactive graph.
+and let shiny track the dependencies
+([Mastering Shiny, chapters 13 to 16](https://mastering-shiny.org/reactive-motivation.html)).
 
-- Compute each value that derives from other values
-  with `shiny::reactive()` or a render function.
-  Do not compute it in an observer that writes it to a
-  `shiny::reactiveVal()` or `shiny::reactiveValues()`
+- Compute derived values with `shiny::reactive()` or a render function,
+  not with an observer that writes a reactive value
   ([16.4](https://mastering-shiny.org/reactivity-components.html#anti-patterns)).
-  Such an observer runs also when no output needs the value,
-  ends the session on an error instead of passing the error to the outputs,
-  and hides the dependency from the graph.
 - Use observers only for side effects outside the graph,
-  such as `shiny::updateSelectInput()`, `shiny::showNotification()`,
-  or writes to a file or database,
-  and for state that no reactive expression can compute (see below).
-  Create observers and outputs only at the top level of the module server,
-  never inside an observer, a reactive or a render function
+  and create observers and outputs only at the top level of the server
   ([15.3](https://mastering-shiny.org/reactivity-objects.html#observers-details)).
 - Keep state in a `shiny::reactiveVal()`
-  only if it does not derive from the current values of the inputs,
-  such as a count that accumulates over clicks,
-  or one value that several events set
+  only if no reactive expression can compute it
   ([16.3](https://mastering-shiny.org/reactivity-components.html#case-studies)).
-  Write it from as few observers as possible.
-- To compute or act only when an event occurs, such as a click,
-  bind the reactive, observer or render function to that event,
-  e.g. `shiny::reactive(...) |> shiny::bindEvent(input$go)`.
-  `shiny::bindEvent()` does what `shiny::eventReactive()`
-  and `shiny::observeEvent()` do
-  ([15.4.2](https://mastering-shiny.org/reactivity-objects.html#observeevent-and-eventreactive)),
-  and also applies to render functions and works with `shiny::bindCache()`.
-  Shiny recommends it since version 1.6.0.
-- Read an input only where its value is used,
-  such as in one branch of an `if`:
-  a reactive depends on each value that it reads
+- Bind to events with `shiny::bindEvent()`,
+  which shiny recommends over `shiny::eventReactive()`
+  and `shiny::observeEvent()` since version 1.6.0
+  ([15.4.2](https://mastering-shiny.org/reactivity-objects.html#observeevent-and-eventreactive)).
+- Read an input only where its value is used
   ([14.5](https://mastering-shiny.org/reactive-graph.html#dynamism)).
-- Stop a computation that lacks a value with `shiny::req()`,
-  or with `shiny::validate()` to tell the user why.
-  The dependent outputs then stop and the session continues
+- Stop outputs that lack a value with `shiny::req()` or `shiny::validate()`
   ([15.2.1](https://mastering-shiny.org/reactivity-objects.html#errors)).
-- Use shiny's tools for time and cost, not timers in observers:
-  `shiny::debounce()` or `shiny::throttle()` for inputs that change fast,
-  `shiny::bindCache()` for expensive values,
-  and `shiny::reactivePoll()` or `shiny::reactiveFileReader()` for data
-  outside the app
+- Use `shiny::debounce()`, `shiny::throttle()`, `shiny::bindCache()`,
+  `shiny::reactivePoll()` or `shiny::reactiveFileReader()`,
+  not timers in observers
   ([15.5](https://mastering-shiny.org/reactivity-objects.html#timed-invalidation-adv)).
 
-Review the reactlog of the module (see below):
-each observer that writes a reactive value must keep state
-that no reactive expression can compute.
+Check the module's reactlog against these rules (see below).
 
 ### UI
 
