@@ -646,7 +646,7 @@ x_counter_button_ui <- function(id) {
         counter_button_ui(
           id = ns("set_increment"),
           label = "Set Count Increment"
-        ),
+        )
       ),
       shiny::wellPanel(
         shiny::h4("Inner Module 2", shiny::code("counter_button")),
