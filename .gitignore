@@ -8,7 +8,6 @@ man/figures/crow_screenshots/**
 *_.new.png
 cache/
 
-# nullkomma:git:start
 *.Rcheck/
 .RData
 .Rhistory
@@ -21,6 +20,9 @@ result-*
 .direnv/
 /.nullkomma/cloudflare/
 /.nullkomma/gcroots/
+/.agents/skills/nk-audit-output
+/.agents/skills/nk-upgrade
+/.agents/skills/nullkomma-r-package-development
 .playwright-mcp/
 /.Rprofile
 /.mcp.json
@@ -28,4 +30,3 @@ result-*
 /.vscode/extensions.json
 /.vscode/mcp.json
 /.vscode/settings.json
-# nullkomma:git:end
