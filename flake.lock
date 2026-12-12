@@ -79,12 +79,12 @@
         "pillar": "pillar"
       },
       "locked": {
-        "lastModified": 1795032702,
-        "narHash": "sha256-nB4yGQ0dsF6hUK67zYBLQ8vQjzyGrtmqs4pJABumhYg=",
-        "rev": "aeff050f7ba2d06f85ff921f7df3ae185360161c",
-        "revCount": 279,
+        "lastModified": 1795430225,
+        "narHash": "sha256-Lw1KgxWb9QVqoE7u4OvKYQVj338dq4hvU4teAVlN1uo=",
+        "rev": "4af4110dc6a96224e95abf7b5e4fac0d5429223b",
+        "revCount": 296,
         "type": "tarball",
-        "url": "https://api.flakehub.com/f/pinned/dataheld/maxheld/0.1.279%2Brev-aeff050f7ba2d06f85ff921f7df3ae185360161c/01a1f04e-df90-77b2-97ef-596fae1bf202/source.tar.gz"
+        "url": "https://api.flakehub.com/f/pinned/dataheld/maxheld/0.1.296%2Brev-4af4110dc6a96224e95abf7b5e4fac0d5429223b/01a20800-7e3b-78c2-a3df-f76a7327ad35/source.tar.gz"
       },
       "original": {
         "type": "tarball",
