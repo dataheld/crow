@@ -70,6 +70,7 @@ roxy_tag_rd.roxy_tag_crowExamplesShiny <- function(x, base_path, env) {
 check_installed_roxygen2 <- function() {
   rlang::check_installed(
     "roxygen2",
+    version = "8.0.0",
     reason = "roxygen2 is needed for extended documentation of shiny apps."
   )
 }
@@ -189,7 +190,7 @@ NULL
 #' @exportS3Method roxygen2::roxy_tag_parse
 roxy_tag_parse.roxy_tag_crowInsertSnaps <- function(x) {
   check_installed_roxygen2()
-  roxygen2::tag_words(x, min = 1, max = 5)
+  roxygen2::tag_words(x, min = 1, max = 5, multiline = "always")
 }
 
 #' @exportS3Method roxygen2::roxy_tag_rd
