@@ -1,7 +1,7 @@
 ---
 name: add-shiny-module
 description: Add a shiny module to an R package the crow way, with foo_ui, foo_server and a foo_app testbed from crow::module2app(), testServer() tests covering all server logic, and shinytest2 screenshots of the interaction inserted into the docs. Use when creating or restructuring a shiny module in an R package.
-compatibility: Requires R, an R package with testthat 3e, and the R packages crow, shiny, shinytest2 and pkgload. Screenshots need Chrome.
+compatibility: Requires R, an R package with testthat 3e, and the R packages crow, shiny (1.6.0 or later), shinytest2 and pkgload. Screenshots need Chrome.
 ---
 
 # Adding a shiny module
@@ -76,11 +76,43 @@ and its nested parent `x_counter_button`.
   never a writable `shiny::reactiveVal()`:
   wrap it, e.g. `shiny::reactive(count())`.
   Return `NULL` only if the module has no output for its caller.
+- Only read reactive arguments, even if they are writable.
+  To give the caller a value, return it.
 - Compose modules by calling the child's `bar_server(id = "bar", ...)`
   in the server and `bar_ui(ns("bar"))` in the UI.
 - `input$x` is not a reactive.
   Wrap it to pass it to a module:
   `bar_server("bar", x = shiny::reactive(input$x))`.
+
+### Reactive graph
+
+Declare what each value is computed from,
+and let shiny track the dependencies
+([Mastering Shiny, chapters 13 to 16](https://mastering-shiny.org/reactive-motivation.html)).
+
+- Compute derived values with `shiny::reactive()` or a render function,
+  not with an observer that writes a reactive value
+  ([16.4](https://mastering-shiny.org/reactivity-components.html#anti-patterns)).
+- Use observers only for side effects outside the graph,
+  and create observers and outputs only at the top level of the server
+  ([15.3](https://mastering-shiny.org/reactivity-objects.html#observers-details)).
+- Keep state in a `shiny::reactiveVal()`
+  only if no reactive expression can compute it
+  ([16.3](https://mastering-shiny.org/reactivity-components.html#case-studies)).
+- Bind to events with `shiny::bindEvent()`,
+  which shiny recommends over `shiny::eventReactive()`
+  and `shiny::observeEvent()` since version 1.6.0
+  ([15.4.2](https://mastering-shiny.org/reactivity-objects.html#observeevent-and-eventreactive)).
+- Read an input only where its value is used
+  ([14.5](https://mastering-shiny.org/reactive-graph.html#dynamism)).
+- Stop outputs that lack a value with `shiny::req()` or `shiny::validate()`
+  ([15.2.1](https://mastering-shiny.org/reactivity-objects.html#errors)).
+- Use `shiny::debounce()`, `shiny::throttle()`, `shiny::bindCache()`,
+  `shiny::reactivePoll()` or `shiny::reactiveFileReader()`,
+  not timers in observers
+  ([15.5](https://mastering-shiny.org/reactivity-objects.html#timed-invalidation-adv)).
+
+Check the module's reactlog against these rules (see below).
 
 ### UI
 

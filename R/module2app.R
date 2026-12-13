@@ -604,9 +604,8 @@ counter_button_server <- function(
     id,
     function(input, output, session) {
       count <- shiny::reactiveVal(set_to)
-      shiny::observeEvent(input$button, {
-        count(count() + increment_by())
-      })
+      shiny::observe(count(count() + increment_by())) |>
+        shiny::bindEvent(input$button)
       output$out <- shiny::renderText({
         count()
       })
