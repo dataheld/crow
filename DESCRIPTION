@@ -54,11 +54,11 @@ Suggests:
     htmlwidgets,
     processx,
     ps,
-    roxygen2
+    roxygen2 (>= 8.0.0)
 Remotes:
     dataheld/elf
 Config/testthat/edition: 3
 Config/testthat/parallel: true
 Config/Needs/website: rmarkdown
 Config/Needs/development: devtools, servr, usethis
-RoxygenNote: 7.3.3
+Config/roxygen2/version: 8.1.1

@@ -264,14 +264,15 @@ test_server_sections <- function(server, server_args, expr, reactlog) {
   server_args <- eval(rlang::parse_expr(server_args), env)
   expr <- rlang::parse_expr(paste0("{\n", expr, "\n}"))
   options(shiny.reactlog = reactlog)
-  sections <- list()
-  conditions <- character()
+  report <- new.env()
+  report$sections <- list()
+  report$conditions <- character()
   record <- function(value, env) {
     session <- get("session", envir = env)
-    sections[["Value of `expr`"]] <<- print_text(value)
-    sections <<- c(sections, testbed_sections(session$userData))
+    report$sections[["Value of `expr`"]] <- print_text(value)
+    report$sections <- c(report$sections, testbed_sections(session$userData))
     if (reactlog) {
-      sections[["Reactlog events"]] <<- reactlog_lines(
+      report$sections[["Reactlog events"]] <- reactlog_lines(
         session_reactlog(shiny::reactlog(), session$token)
       )
     }
@@ -283,19 +284,19 @@ test_server_sections <- function(server, server_args, expr, reactlog) {
         record(!!expr, environment())
       )),
       message = \(cnd) {
-        conditions[[length(conditions) + 1]] <<- conditionMessage(cnd)
+        report$conditions <- c(report$conditions, conditionMessage(cnd))
         invokeRestart("muffleMessage")
       },
       warning = \(cnd) {
-        conditions[[length(conditions) + 1]] <<- conditionMessage(cnd)
+        report$conditions <- c(report$conditions, conditionMessage(cnd))
         invokeRestart("muffleWarning")
       }
     ),
     error = \(cnd) {
-      sections[["Error"]] <<- conditionMessage(cnd)
+      report$sections[["Error"]] <- conditionMessage(cnd)
     }
   )
-  c(sections, list(`Messages and warnings` = conditions))
+  c(report$sections, list(`Messages and warnings` = report$conditions))
 }
 
 testbed_sections <- function(user_data) {
