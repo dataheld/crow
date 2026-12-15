@@ -1,9 +1,6 @@
 ^.*\.Rproj$
 ^vignettes/
-inst/extdata/~.*\.xls.
 _\.new\.png$
-~.*xlsx
-~.*xlsm
 cache/
 ^UPSTREAM[.]md$
 ^vignettes/articles$
