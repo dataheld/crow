@@ -79,12 +79,12 @@
         "pillar": "pillar"
       },
       "locked": {
-        "lastModified": 1797177356,
-        "narHash": "sha256-WL0VP5Gjdlt8cDA3KIrUkxQyULk/nmcSSTOkUtlSFpA=",
-        "rev": "0684cf6b3ca10de4c3d3d171bb6dfc7f08212834",
-        "revCount": 305,
+        "lastModified": 1797342980,
+        "narHash": "sha256-awWQPvdoVO0Pu03s3BUJdYqXB0jFMD8vJnTiOgoFjNg=",
+        "rev": "5a2fa880cca70107254f0de9eb2665532a926584",
+        "revCount": 310,
         "type": "tarball",
-        "url": "https://api.flakehub.com/f/pinned/dataheld/maxheld/0.1.305%2Brev-0684cf6b3ca10de4c3d3d171bb6dfc7f08212834/01a27024-425a-7162-9c53-3079d2b0c3bd/source.tar.gz"
+        "url": "https://api.flakehub.com/f/pinned/dataheld/maxheld/0.1.310%2Brev-5a2fa880cca70107254f0de9eb2665532a926584/01a27a03-0040-7ef1-aeb5-e3dcf1ac5877/source.tar.gz"
       },
       "original": {
         "type": "tarball",
@@ -110,12 +110,12 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1797089183,
-        "narHash": "sha256-8pBgmprtVWV3hA7J31K7NwHl9W8G9B27mjrBEAHa/yM=",
-        "rev": "ff8c1669a92f2e940794464130164ea73ed8c9a6",
-        "revCount": 1131858,
+        "lastModified": 1797125402,
+        "narHash": "sha256-slJytNvXdFu/FBQyRqqU1AQ5BKncl0tQv/tYfo0+hu0=",
+        "rev": "93e159b2eb4521db5e8710e175eec9cbbe4043c5",
+        "revCount": 1131959,
         "type": "tarball",
-        "url": "https://api.flakehub.com/f/pinned/NixOS/nixpkgs/0.2611.1131858%2Brev-ff8c1669a92f2e940794464130164ea73ed8c9a6/01a26de8-fb52-7982-9f0e-6ca73a2c97ad/source.tar.gz"
+        "url": "https://api.flakehub.com/f/pinned/NixOS/nixpkgs/0.2611.1131959%2Brev-93e159b2eb4521db5e8710e175eec9cbbe4043c5/01a27838-02b5-7e42-a6c3-14e8b05de10c/source.tar.gz"
       },
       "original": {
         "type": "tarball",
@@ -131,6 +131,7 @@
           "nullkomma",
           "nixpkgs"
         ],
+        "posit-skills": "posit-skills",
         "process-compose-flake": "process-compose-flake",
         "pyproject-build-systems": "pyproject-build-systems",
         "pyproject-nix": "pyproject-nix",
@@ -141,12 +142,12 @@
         "uv2nix": "uv2nix"
       },
       "locked": {
-        "lastModified": 1797160860,
-        "narHash": "sha256-kzrAmn/scPB7oYAQEFepzA1DjzZl3pfAe8QXsd+sJYg=",
-        "rev": "ba6f6b42f9861e282872cdda225b806d1d39b459",
-        "revCount": 941,
+        "lastModified": 1797340003,
+        "narHash": "sha256-k8j5Gk2HLl1N5IUoFS/G4AZIN0ApcnvjfawBiUSrbSU=",
+        "rev": "b07ef729699e8542d0f6e34c3bec017269487173",
+        "revCount": 1011,
         "type": "tarball",
-        "url": "https://api.flakehub.com/f/pinned/dataheld/nullkomma/0.1.941%2Brev-ba6f6b42f9861e282872cdda225b806d1d39b459/01a26f29-7c25-7771-9689-a99046662ee2/source.tar.gz"
+        "url": "https://api.flakehub.com/f/pinned/dataheld/nullkomma/0.1.1011%2Brev-b07ef729699e8542d0f6e34c3bec017269487173/01a279d6-72b6-7dd2-8a06-67aaf92b41f7/source.tar.gz"
       },
       "original": {
         "type": "tarball",
@@ -167,6 +168,22 @@
         "owner": "xriley",
         "repo": "pillar-theme",
         "rev": "dbe51083f1566b748c7b3cf81f3d1069b634608e",
+        "type": "github"
+      }
+    },
+    "posit-skills": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797273502,
+        "narHash": "sha256-1i9zeXcfnUVddnEH8tK8eCvg1PeWjNX0pRoatLtnYjE=",
+        "owner": "posit-dev",
+        "repo": "skills",
+        "rev": "8150c3d37f4925957081adbe1a1fa4aa2e61408d",
+        "type": "github"
+      },
+      "original": {
+        "owner": "posit-dev",
+        "repo": "skills",
         "type": "github"
       }
     },
@@ -263,11 +280,11 @@
     "terraform-providers-bin": {
       "flake": false,
       "locked": {
-        "lastModified": 1797080484,
-        "narHash": "sha256-nWuWRKjsvOy77jtL11YEz+vn7dvzzE/uDke4Ewf5API=",
+        "lastModified": 1797248391,
+        "narHash": "sha256-DFFuWzZGBB/SOgyLND6es1ZUy2Hwvg5tBFM0+hd0Z08=",
         "owner": "nix-community",
         "repo": "nixpkgs-terraform-providers-bin",
-        "rev": "467aaca3d8b433bb5e05108a14797b386479332d",
+        "rev": "610eb4ede865a677a5e8a445a02d781d815dbc49",
         "type": "github"
       },
       "original": {
