@@ -1,7 +1,6 @@
 ^.*\.Rproj$
 ^vignettes/
 _\.new\.png$
-cache/
 ^UPSTREAM[.]md$
 ^vignettes/articles$
 

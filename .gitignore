@@ -4,7 +4,6 @@ man/figures/crow_screenshots/**
 !man/figures/crow_screenshots/module2app/double-counter.gif
 # {shinytest2}: Ignore new debug snapshots for `$expect_values()`
 *_.new.png
-cache/
 
 *.Rcheck/
 .RData
