@@ -5,7 +5,7 @@
     nullkomma.url = "https://flakehub.com/f/dataheld/nullkomma/0.1.*";
     nixpkgs.follows = "nullkomma/nixpkgs";
     maxheld = {
-      url = "https://flakehub.com/f/dataheld/maxheld/*";
+      url = "https://flakehub.com/f/dataheld/maxheld/0.1.*";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
@@ -39,8 +39,6 @@
           { config, ... }:
           let
             testEnvironment = {
-              _R_CHECK_PKG_SIZES_THRESHOLD_ = "10";
-              _R_CHECK_EXCESSIVE_IMPORTS_ = "40";
               TESTTHAT_CPUS = "1";
             };
           in

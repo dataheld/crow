@@ -12,6 +12,7 @@ test_that("stops the driver when the calling frame exits", {
 test_that("runs app factories only in the app's process", {
   withr::local_envvar(CROW_TEST_FACTORY = NA)
   local_app_driver(shinytest2_app_fn({
+    # jarl-ignore undesirable_function: the test asserts it stays in the app.
     Sys.setenv(CROW_TEST_FACTORY = "ran")
     counter_button_app()
   }))
