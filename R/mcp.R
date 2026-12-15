@@ -236,8 +236,7 @@ module_test_server <- function(
   expr = "NULL",
   reactlog = FALSE
 ) {
-  log <- tempfile(fileext = ".log")
-  on.exit(unlink(log))
+  log <- withr::local_tempfile(fileext = ".log")
   sections <- tryCatch(
     callr::r(
       child_call,
@@ -263,7 +262,7 @@ test_server_sections <- function(server, server_args, expr, reactlog) {
   server <- eval(rlang::parse_expr(server), env)
   server_args <- eval(rlang::parse_expr(server_args), env)
   expr <- rlang::parse_expr(paste0("{\n", expr, "\n}"))
-  options(shiny.reactlog = reactlog)
+  withr::local_options(shiny.reactlog = reactlog)
   report <- new.env()
   report$sections <- list()
   report$conditions <- character()
@@ -336,8 +335,7 @@ module_app_start <- function(
   )
   the$n <- (the$n %||% 0L) + 1L
   id <- paste0("app", the$n)
-  log <- tempfile(fileext = ".log")
-  on.exit(unlink(log))
+  log <- withr::local_tempfile(fileext = ".log")
   the$apps[[id]] <- callr::r_session$new(
     callr::r_session_options(supervise = TRUE, stdout = log, stderr = log),
     wait_timeout = 120000
@@ -425,6 +423,7 @@ app_close <- function(id) {
 #' @noRd
 child_call <- function(fun, args, path = NULL) {
   if (!is.null(path)) {
+    # jarl-ignore undesirable_function: later calls run at the package root.
     setwd(path)
     pkgload::load_all(quiet = TRUE)
   }
