@@ -5,7 +5,7 @@
     nullkomma.url = "https://flakehub.com/f/dataheld/nullkomma/0.1.*";
     nixpkgs.follows = "nullkomma/nixpkgs";
     maxheld = {
-      url = "https://flakehub.com/f/dataheld/maxheld/*";
+      url = "https://flakehub.com/f/dataheld/maxheld/0.1.*";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
