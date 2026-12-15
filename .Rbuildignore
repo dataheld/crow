@@ -1,7 +1,6 @@
 ^.*\.Rproj$
 ^vignettes/
 _\.new\.png$
-^UPSTREAM[.]md$
 ^vignettes/articles$
 
 ^[.](?!aspell(/|$)|Rinstignore$)
