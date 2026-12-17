@@ -28,6 +28,28 @@ write_module <- function(path, label) {
   )
 }
 
+#' A module package whose `.Rprofile` sets an option.
+#' Its module `profile_server` returns that option
+#' and an environment variable which no `.Rprofile` of the package sets.
+local_profiled_pkg <- function(.local_envir = parent.frame()) {
+  path <- local_module_pkg(.local_envir = .local_envir)
+  writeLines(
+    "options(modpkg.profile = 'package')",
+    file.path(path, ".Rprofile")
+  )
+  writeLines(
+    c(
+      "profile_server <- function(id) {",
+      "  shiny::moduleServer(id, function(input, output, session) {",
+      "    c(getOption('modpkg.profile', ''), Sys.getenv('MODPKG_PROFILE'))",
+      "  })",
+      "}"
+    ),
+    file.path(path, "R", "profile.R")
+  )
+  path
+}
+
 test_that("crow_tools() offers a tool for each task", {
   expect_setequal(
     names(crow_tools()),
@@ -108,6 +130,33 @@ test_that("module_test_server() runs the working tree of the package", {
   expect_match(run(), "[1] \"before\"", fixed = TRUE)
   write_module(path, "after")
   expect_match(run(), "[1] \"after\"", fixed = TRUE)
+})
+
+test_that("module_test_server() runs the .Rprofile of the package", {
+  path <- local_profiled_pkg()
+  withr::local_dir(withr::local_tempdir())
+  expect_match(
+    tool("module_test_server")(path = path, server = "profile_server"),
+    '## Return value (evaluated)\n[1] "package" ""',
+    fixed = TRUE
+  )
+})
+
+test_that("module apps run the .Rprofile of the package, not the server's", {
+  path <- local_profiled_pkg()
+  withr::local_dir(withr::local_tempdir())
+  writeLines("Sys.setenv(MODPKG_PROFILE = 'server')", ".Rprofile")
+  start <- tool("module_app_start")(
+    path = path,
+    ui = "function(id) NULL",
+    server = "profile_server"
+  )
+  withr::defer(try(tool("module_app_stop")(app_id(start)), silent = TRUE))
+  expect_match(
+    start,
+    '## Return value (evaluated)\n[1] "package" ""',
+    fixed = TRUE
+  )
 })
 
 test_that("module apps start, change, report, screenshot and stop", {

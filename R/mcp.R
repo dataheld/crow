@@ -238,17 +238,19 @@ module_test_server <- function(
 ) {
   log <- withr::local_tempfile(fileext = ".log")
   sections <- tryCatch(
-    callr::r(
-      child_call,
-      args = list(
-        "test_server_sections",
-        list(server, server_args, expr, reactlog),
-        path
-      ),
-      wd = path,
-      stdout = log,
-      stderr = "2>&1",
-      timeout = 120
+    withr::with_dir(
+      path,
+      callr::r(
+        child_call,
+        args = list(
+          "test_server_sections",
+          list(server, server_args, expr, reactlog),
+          load = TRUE
+        ),
+        stdout = log,
+        stderr = "2>&1",
+        timeout = 120
+      )
     ),
     error = \(cnd) list(Error = conditionMessage(cnd))
   )
@@ -336,12 +338,15 @@ module_app_start <- function(
   the$n <- (the$n %||% 0L) + 1L
   id <- paste0("app", the$n)
   log <- withr::local_tempfile(fileext = ".log")
-  the$apps[[id]] <- callr::r_session$new(
-    callr::r_session_options(supervise = TRUE, stdout = log, stderr = log),
-    wait_timeout = 120000
+  the$apps[[id]] <- withr::with_dir(
+    path,
+    callr::r_session$new(
+      callr::r_session_options(supervise = TRUE, stdout = log, stderr = log),
+      wait_timeout = 120000
+    )
   )
   sections <- tryCatch(
-    app_run(id, "app_start_child", list(app), path = path),
+    app_run(id, "app_start_child", list(app), load = TRUE),
     error = \(cnd) list(Error = conditionMessage(cnd))
   )
   log <- read_log(log)
@@ -382,7 +387,7 @@ module_app_stop <- function(id) {
   agent_report(c(list(App = paste("Stopped", id)), sections))
 }
 
-app_run <- function(id, fun, args = list(), path = NULL, timeout = 120) {
+app_run <- function(id, fun, args = list(), load = FALSE, timeout = 120) {
   session <- the$apps[[id]]
   if (is.null(session)) {
     rlang::abort(paste0(
@@ -391,7 +396,7 @@ app_run <- function(id, fun, args = list(), path = NULL, timeout = 120) {
       "`. Start one with module_app_start."
     ))
   }
-  session$call(child_call, list(fun, args, path))
+  session$call(child_call, list(fun, args, load))
   if (session$poll_process(timeout * 1000) == "timeout") {
     app_close(id)
     rlang::abort(paste0(
@@ -417,14 +422,15 @@ app_close <- function(id) {
   the$apps[[id]] <- NULL
 }
 
-#' Calls a crow function in a child R process.
-#' Looks it up only after loading the package at `path`,
+#' Calls a crow function in a child R process,
+#' which the parent starts from the package root:
+#' callr picks the `.Rprofile` by the parent's working directory,
+#' not by the child's `wd`.
+#' Looks the function up only after loading the package,
 #' so that developing crow itself runs its working tree.
 #' @noRd
-child_call <- function(fun, args, path = NULL) {
-  if (!is.null(path)) {
-    # jarl-ignore undesirable_function: later calls run at the package root.
-    setwd(path)
+child_call <- function(fun, args, load = FALSE) {
+  if (load) {
     pkgload::load_all(quiet = TRUE)
   }
   do.call(utils::getFromNamespace(fun, "crow"), args, quote = TRUE)
