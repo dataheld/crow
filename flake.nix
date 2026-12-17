@@ -43,7 +43,12 @@
             };
           in
           {
-            # Serves the working tree's MCP tools to agents in this repository.
+            # Serves crow's MCP tools with the R, library and crow code
+            # of the checkout where the client starts the server.
+            # Only a tool call's child processes load the package at its `path`.
+            # The Claude desktop app starts the server in the main checkout,
+            # also for worktree sessions:
+            # test changes to R/mcp.R with `nk r-test`, not with this server.
             nullkomma.agents.mcpServers.crow = {
               type = "stdio";
               command = lib.getExe' config.nullkomma.r.package "Rscript";
