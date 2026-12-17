@@ -71,6 +71,9 @@ set its inputs, read its arguments, return values, reactlog events and logs,
 and screenshot it
 (see `?crow_tools`).
 It needs Chrome.
+The tools load the package from the directory that the agent passes,
+but run it with the R installation, packages and environment variables
+that the server started with.
 The server runs R code that the agent writes, with your rights;
 only a sandbox around the agent isolates your system from that code.
 To serve crow's tools together with [btw](https://posit-dev.github.io/btw/)'s,
