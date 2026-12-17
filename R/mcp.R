@@ -37,6 +37,21 @@
 #' Each app runs in its own processes,
 #' which end when the app or the MCP server stops.
 #'
+#' @section Environment:
+#' Only the package's files come from `path`.
+#' The R processes use the R installation, library and environment variables
+#' of the MCP server,
+#' including `PATH` and `CHROMOTE_CHROME`, which locate Chrome.
+#' So a change in `path` to these,
+#' such as a new dependency in `DESCRIPTION`,
+#' takes effect only when the server runs with it.
+#' This matters if the client starts the server
+#' in another directory than the one the agent works in.
+#' For example, the Claude desktop app starts project MCP servers
+#' from the main checkout,
+#' also for sessions in a Git worktree
+#' ([docs](https://code.claude.com/docs/en/worktrees#what-worktrees-share-with-the-main-checkout)).
+#'
 #' @section Security:
 #' The tools evaluate the R code that the agent passes,
 #' such as `server_args`,
