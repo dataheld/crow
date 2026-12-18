@@ -30,13 +30,11 @@ Imports:
     callr,
     checkmate,
     elf,
-    ellmer,
     fs,
     glue,
     htmltools,
     jsonlite,
     magick,
-    mcptools,
     pkgload,
     purrr,
     R6,
@@ -52,8 +50,6 @@ Suggests:
     bslib,
     brio,
     htmlwidgets,
-    processx,
-    ps,
     roxygen2 (>= 8.0.0)
 Remotes:
     dataheld/elf

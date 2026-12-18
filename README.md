@@ -64,18 +64,3 @@ copilot plugin install "$(Rscript -e 'cat(system.file(package = "crow"))')"
 
 Clients such as Copilot CLI copy the plugin when they install it:
 reinstall it after you upgrade crow.
-
-The plugin's MCP server lets agents run a module of your package
-without crow's displays for humans,
-set its inputs, read its arguments, return values, reactlog events and logs,
-and screenshot it
-(see `?crow_tools`).
-It needs Chrome.
-The server runs R code that the agent writes, with your rights;
-only a sandbox around the agent isolates your system from that code.
-To serve crow's tools together with [btw](https://posit-dev.github.io/btw/)'s,
-configure this server in your project instead:
-
-```sh
-Rscript -e 'mcptools::mcp_server(c(btw::btw_tools(c("docs", "pkg")), crow::crow_tools()), session_tools = FALSE)'
-```

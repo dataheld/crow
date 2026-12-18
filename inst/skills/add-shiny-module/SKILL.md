@@ -141,29 +141,65 @@ Use `shiny::` prefixes; do not `@import shiny`.
 
 ### Try it while you write it
 
-If the crow MCP tools are available,
-use them to run the module of the working tree,
+Run the module of the working tree from the package root,
 lightest first:
 
-| Question                                                           | Tool                                                           |
-| ------------------------------------------------------------------ | -------------------------------------------------------------- |
-| Server logic, reactive arguments, return values, outputs as values | `module_test_server`                                           |
-| Which reactives depend on which                                    | `module_test_server` with `reactlog`                           |
-| Rendered HTML, JavaScript, layout                                  | `module_app_start`, then `module_app_set` and `module_app_get` |
-| How the module looks                                               | `module_app_screenshot` on a running app                       |
+| Question                                                           | Run                                              |
+| ------------------------------------------------------------------ | ------------------------------------------------ |
+| Server logic, reactive arguments, return values, outputs as values | `crow::module_test_server()`                     |
+| Which reactives depend on which                                    | `crow::module_test_server(reactlog = TRUE)`      |
+| Rendered HTML, JavaScript, layout, how the module looks            | `crow::module_test_app()`                        |
+| Anything else, by hand                                             | `foo_app()` in the background, with your browser |
 
-- `module_test_server` runs `shiny::testServer()` without a browser,
-  in a few seconds,
-  and loads the package anew on every call.
-- `module_app_start` runs Chrome and takes about ten seconds.
-  The app keeps the code it started with:
-  after editing the package, stop it with `module_app_stop` and start it again.
-  Stop every app you start.
+```sh
+Rscript -e 'crow::module_test_server(
+  foo_server,
+  {
+    session$setInputs(`test_object-button` = 1)
+    output$`test_object-out`
+  },
+  server_args = list(increment_by = shiny::reactiveVal(2L))
+)'
+Rscript -e 'crow::module_test_app(
+  foo_ui,
+  foo_server,
+  inputs = list(
+    list(`test_object-button` = "click"),
+    list(crow_server_args = list(increment_by = 5))
+  ),
+  server_args = list(increment_by = shiny::reactiveVal(1L)),
+  screenshot = "foo.png"
+)'
+```
+
+- Both functions load the package anew in a new R process,
+  and take its arguments as R code
+  (see [`module_test_server()`](https://crow.maxheld.de/reference/module_test_server.html)).
+- `module_test_server()` runs `shiny::testServer()` without a browser,
+  in a few seconds.
+- `module_test_app()` starts Chrome, sets the input sets in order,
+  writes the screenshot and stops,
+  in about ten seconds.
+  Look at the screenshot, then delete it.
 - Both report the server arguments and return values
   as unevaluated and evaluated trees,
   and the logs, errors first.
   Read the errors in the logs, too:
-  a module can fail there without failing the tool.
+  a module can fail there without failing the function.
+- They start R processes and Chrome;
+  if your sandbox blocks these, run them outside it.
+
+To explore by hand,
+run the app in the background
+and open `http://127.0.0.1:8765` with your browser tools:
+
+```sh
+Rscript -e 'pkgload::load_all(); shiny::runApp(foo_app(), port = 8765)'
+```
+
+The app keeps the code it started with:
+after editing the package, stop it and start it again.
+Stop it when you are done.
 
 ## 3. Test all server logic
 
