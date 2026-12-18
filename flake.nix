@@ -36,23 +36,13 @@
         nullkomma.r.pkgdown.brand.enable = true;
 
         perSystem =
-          { config, ... }:
+          { ... }:
           let
             testEnvironment = {
               TESTTHAT_CPUS = "1";
             };
           in
           {
-            # Serves the working tree's MCP tools to agents in this repository.
-            nullkomma.agents.mcpServers.crow = {
-              type = "stdio";
-              command = lib.getExe' config.nullkomma.r.package "Rscript";
-              args = [
-                "--vanilla"
-                "-e"
-                "pkgload::load_all(quiet = TRUE); crow_mcp_server()"
-              ];
-            };
             nullkomma.devShell.env = testEnvironment;
             process-compose.dev.settings.processes = {
               r-check.environment = testEnvironment;

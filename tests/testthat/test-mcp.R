@@ -1,5 +1,10 @@
-tool <- function(name) crow_tools()[[name]]
-
+pkg_root <- function() {
+  path <- testthat::test_path("..", "..")
+  if (!file.exists(file.path(path, "DESCRIPTION"))) {
+    testthat::skip("Needs the package source.")
+  }
+  normalizePath(path)
+}
 
 local_module_pkg <- function(label = "Count", .local_envir = parent.frame()) {
   if (!"crow" %in% rownames(utils::installed.packages())) {
@@ -28,22 +33,8 @@ write_module <- function(path, label) {
   )
 }
 
-test_that("crow_tools() offers a tool for each task", {
-  expect_setequal(
-    names(crow_tools()),
-    c(
-      "module_test_server",
-      "module_app_start",
-      "module_app_set",
-      "module_app_get",
-      "module_app_screenshot",
-      "module_app_stop"
-    )
-  )
-})
-
 test_that("module_test_server() reports trees, value and messages", {
-  res <- tool("module_test_server")(
+  res <- module_test_server(
     path = pkg_root(),
     server = "counter_button_server",
     server_args = "list(increment_by = shiny::reactiveVal(2L))",
@@ -61,7 +52,7 @@ test_that("module_test_server() reports trees, value and messages", {
 })
 
 test_that("module_test_server() changes reactive server arguments", {
-  res <- tool("module_test_server")(
+  res <- module_test_server(
     path = pkg_root(),
     server = "counter_button_server",
     server_args = "list(increment_by = shiny::reactiveVal(1L))",
@@ -76,7 +67,7 @@ test_that("module_test_server() changes reactive server arguments", {
 })
 
 test_that("module_test_server() reports reactlog events on request", {
-  res <- tool("module_test_server")(
+  res <- module_test_server(
     path = pkg_root(),
     server = "counter_button_server",
     expr = "session$setInputs(`test_object-button` = 1)",
@@ -85,14 +76,14 @@ test_that("module_test_server() reports reactlog events on request", {
   expect_match(res, "## Reactlog events\n{\"action\":", fixed = TRUE)
   expect_match(res, "input$test_object-button", fixed = TRUE)
   expect_no_match(
-    tool("module_test_server")(pkg_root(), "counter_button_server"),
+    module_test_server(pkg_root(), "counter_button_server"),
     "Reactlog",
     fixed = TRUE
   )
 })
 
 test_that("module_test_server() reports errors first", {
-  res <- tool("module_test_server")(
+  res <- module_test_server(
     path = pkg_root(),
     server = "counter_button_server",
     expr = "stop('boom')"
@@ -103,118 +94,11 @@ test_that("module_test_server() reports errors first", {
 test_that("module_test_server() runs the working tree of the package", {
   path <- local_module_pkg("before")
   run <- function() {
-    tool("module_test_server")(path = path, server = "mod_server")
+    module_test_server(path = path, server = "mod_server")
   }
   expect_match(run(), "[1] \"before\"", fixed = TRUE)
   write_module(path, "after")
   expect_match(run(), "[1] \"after\"", fixed = TRUE)
-})
-
-test_that("module apps start, change, report, screenshot and stop", {
-  start <- tool("module_app_start")(
-    path = pkg_root(),
-    ui = "counter_button_ui",
-    server = "counter_button_server",
-    server_args = "list(increment_by = shiny::reactiveVal(1L))"
-  )
-  id <- app_id(start)
-  withr::defer(try(tool("module_app_stop")(id), silent = TRUE))
-  expect_match(start, "http://127.0.0.1:[0-9]+")
-  expect_match(start, "## Return value (evaluated)\n[1] 0", fixed = TRUE)
-
-  set <- tool("module_app_set")(
-    id,
-    server_args = '{"increment_by": 5}',
-    inputs = '{"button": "click"}'
-  )
-  expect_match(set, "## Return value (evaluated)\n[1] 5", fixed = TRUE)
-
-  wrong <- tool("module_app_set")(id, server_args = '{"nope": 1}')
-  expect_match(
-    wrong,
-    "## Errors and warnings in the log\n[^#]*Cannot change server argument `nope`"
-  )
-  expect_no_match(wrong, "Listening on", fixed = TRUE)
-
-  get <- tool("module_app_get")(id, reactlog = TRUE)
-  expect_match(get, "output$`test_object-out`", fixed = TRUE)
-  expect_match(get, "input$test_object-button", fixed = TRUE)
-  expect_match(get, "## Reactlog events", fixed = TRUE)
-
-  shot <- tool("module_app_screenshot")(id)
-  png <- regmatches(shot, regexpr("[^\n ]+\\.png", shot))
-  expect_true(file.exists(png))
-
-  stop <- tool("module_app_stop")(id)
-  expect_match(stop, "Stopped app", fixed = TRUE)
-  expect_false(id %in% names(the$apps))
-  expect_match(tool("module_app_get")(id), "^## Error\nNo running app")
-})
-
-test_that("module_app_screenshot() reports why a screenshot failed", {
-  id <- app_id(tool("module_app_start")(
-    path = pkg_root(),
-    ui = "function(id) NULL"
-  ))
-  withr::defer(try(tool("module_app_stop")(id), silent = TRUE))
-  expect_match(
-    tool("module_app_screenshot")(id),
-    "^## Error\n[^#]*screenshot with 0 height"
-  )
-})
-
-test_that("module app tools report wrong calls as errors", {
-  expect_match(
-    tool("module_app_set")("app0", inputs = "{not json"),
-    "^## Error\n"
-  )
-  expect_match(tool("module_app_stop")("app0"), "^## Error\nNo running app")
-  expect_match(
-    tool("module_app_start")(path = withr::local_tempdir()),
-    "^## Error\n"
-  )
-})
-
-test_that("module apps run apart", {
-  start <- function() {
-    app_id(tool("module_app_start")(
-      path = pkg_root(),
-      ui = "counter_button_ui",
-      server = "counter_button_server"
-    ))
-  }
-  one <- start()
-  withr::defer(try(tool("module_app_stop")(one), silent = TRUE))
-  two <- start()
-  withr::defer(try(tool("module_app_stop")(two), silent = TRUE))
-  tool("module_app_set")(one, inputs = '{"button": "click"}')
-  expect_match(
-    tool("module_app_get")(two),
-    "## Return value (evaluated)\n[1] 0",
-    fixed = TRUE
-  )
-})
-
-test_that("stopping an app ends its processes", {
-  id <- app_id(tool("module_app_start")(
-    path = pkg_root(),
-    ui = "counter_button_ui",
-    server = "counter_button_server"
-  ))
-  session <- the$apps[[id]]
-  tool("module_app_stop")(id)
-  expect_false(session$is_alive())
-})
-
-test_that("module apps do not take their start limit from the environment", {
-  withr::local_envvar(SHINYTEST2_LOAD_TIMEOUT = "1")
-  start <- tool("module_app_start")(
-    path = pkg_root(),
-    ui = "counter_button_ui",
-    server = "counter_button_server"
-  )
-  withr::defer(try(tool("module_app_stop")(app_id(start)), silent = TRUE))
-  expect_no_match(start, "## Error", fixed = TRUE)
 })
 
 test_that("log_problems() keeps whole condition messages", {

@@ -11,7 +11,7 @@
       "type": "deps",
       "direct": true,
       "binary": false,
-      "dependencies": ["callr", "checkmate", "elf", "ellmer", "fs", "glue", "htmltools", "jsonlite", "magick", "mcptools", "pkgload", "purrr", "R6", "rlang", "shiny", "shinytest2", "showimage", "testthat", "withr"],
+      "dependencies": ["callr", "checkmate", "elf", "fs", "glue", "htmltools", "jsonlite", "magick", "pkgload", "purrr", "R6", "rlang", "shiny", "shinytest2", "showimage", "testthat", "withr"],
       "deps": [
         {
           "ref": "R",
@@ -38,13 +38,6 @@
           "ref": "dataheld/elf",
           "type": "Imports",
           "package": "elf",
-          "op": "",
-          "version": ""
-        },
-        {
-          "ref": "ellmer",
-          "type": "Imports",
-          "package": "ellmer",
           "op": "",
           "version": ""
         },
@@ -80,13 +73,6 @@
           "ref": "magick",
           "type": "Imports",
           "package": "magick",
-          "op": "",
-          "version": ""
-        },
-        {
-          "ref": "mcptools",
-          "type": "Imports",
-          "package": "mcptools",
           "op": "",
           "version": ""
         },
@@ -182,20 +168,6 @@
           "version": ""
         },
         {
-          "ref": "processx",
-          "type": "Suggests",
-          "package": "processx",
-          "op": "",
-          "version": ""
-        },
-        {
-          "ref": "ps",
-          "type": "Suggests",
-          "package": "ps",
-          "op": "",
-          "version": ""
-        },
-        {
           "ref": "roxygen2",
           "type": "Suggests",
           "package": "roxygen2",
@@ -243,140 +215,6 @@
       "directpkg": true,
       "license": "file LICENSE",
       "dep_types": ["Depends", "Imports", "LinkingTo", "Suggests", "Config/Needs/website", "Config/Needs/development"],
-      "params": [],
-      "install_args": [],
-      "sysreqs": ""
-    },
-    {
-      "ref": "dataheld/elf",
-      "package": "elf",
-      "version": "0.0.0.9000",
-      "type": "github",
-      "direct": false,
-      "binary": false,
-      "dependencies": ["checkmate", "cli", "fs", "glue", "options", "pkgload", "purrr", "rlang", "usethis", "withr"],
-      "deps": [
-        {
-          "ref": "checkmate",
-          "type": "Imports",
-          "package": "checkmate",
-          "op": "",
-          "version": ""
-        },
-        {
-          "ref": "cli",
-          "type": "Imports",
-          "package": "cli",
-          "op": "",
-          "version": ""
-        },
-        {
-          "ref": "fs",
-          "type": "Imports",
-          "package": "fs",
-          "op": "",
-          "version": ""
-        },
-        {
-          "ref": "glue",
-          "type": "Imports",
-          "package": "glue",
-          "op": "",
-          "version": ""
-        },
-        {
-          "ref": "options",
-          "type": "Imports",
-          "package": "options",
-          "op": "",
-          "version": ""
-        },
-        {
-          "ref": "pkgload",
-          "type": "Imports",
-          "package": "pkgload",
-          "op": "",
-          "version": ""
-        },
-        {
-          "ref": "purrr",
-          "type": "Imports",
-          "package": "purrr",
-          "op": "",
-          "version": ""
-        },
-        {
-          "ref": "rlang",
-          "type": "Imports",
-          "package": "rlang",
-          "op": "",
-          "version": ""
-        },
-        {
-          "ref": "usethis",
-          "type": "Imports",
-          "package": "usethis",
-          "op": "",
-          "version": ""
-        },
-        {
-          "ref": "withr",
-          "type": "Imports",
-          "package": "withr",
-          "op": "",
-          "version": ""
-        },
-        {
-          "ref": "rstudioapi",
-          "type": "Suggests",
-          "package": "rstudioapi",
-          "op": "",
-          "version": ""
-        },
-        {
-          "ref": "shinytest2",
-          "type": "Suggests",
-          "package": "shinytest2",
-          "op": "",
-          "version": ""
-        },
-        {
-          "ref": "testthat",
-          "type": "Suggests",
-          "package": "testthat",
-          "op": ">=",
-          "version": "3.0.0"
-        },
-        {
-          "ref": "rmarkdown",
-          "type": "Config/Needs/website",
-          "package": "rmarkdown",
-          "op": "",
-          "version": ""
-        }
-      ],
-      "vignettes": false,
-      "needscompilation": true,
-      "metadata": {
-        "RemoteType": "github",
-        "RemoteHost": "api.github.com",
-        "RemoteRepo": "elf",
-        "RemoteUsername": "dataheld",
-        "RemotePkgRef": "dataheld/elf",
-        "RemoteRef": "HEAD",
-        "RemoteSha": "9036f702d5c465d6f5d507f49ecda662774adcaa",
-        "GithubRepo": "elf",
-        "GithubUsername": "dataheld",
-        "GithubRef": "HEAD",
-        "GithubSHA1": "9036f702d5c465d6f5d507f49ecda662774adcaa"
-      },
-      "sources": ["https://api.github.com/repos/dataheld/elf/zipball/9036f702d5c465d6f5d507f49ecda662774adcaa"],
-      "target": "src/contrib/elf_0.0.0.9000_9036f70.tar.gz",
-      "platform": "source",
-      "rversion": "*",
-      "directpkg": false,
-      "license": "file LICENSE",
-      "dep_types": ["Depends", "Imports", "LinkingTo"],
       "params": [],
       "install_args": [],
       "sysreqs": ""
@@ -1856,103 +1694,6 @@
       "sysreqs": ""
     },
     {
-      "ref": "coro",
-      "package": "coro",
-      "version": "1.1.0",
-      "type": "standard",
-      "direct": false,
-      "binary": false,
-      "dependencies": ["rlang"],
-      "deps": [
-        {
-          "ref": "R",
-          "type": "depends",
-          "package": "R",
-          "op": ">=",
-          "version": "3.5.0"
-        },
-        {
-          "ref": "knitr",
-          "type": "suggests",
-          "package": "knitr",
-          "op": "",
-          "version": ""
-        },
-        {
-          "ref": "later",
-          "type": "suggests",
-          "package": "later",
-          "op": ">=",
-          "version": "1.1.0"
-        },
-        {
-          "ref": "magrittr",
-          "type": "suggests",
-          "package": "magrittr",
-          "op": ">=",
-          "version": "2.0.0"
-        },
-        {
-          "ref": "promises",
-          "type": "suggests",
-          "package": "promises",
-          "op": "",
-          "version": ""
-        },
-        {
-          "ref": "reticulate",
-          "type": "suggests",
-          "package": "reticulate",
-          "op": "",
-          "version": ""
-        },
-        {
-          "ref": "rlang",
-          "type": "imports",
-          "package": "rlang",
-          "op": ">=",
-          "version": "0.4.12"
-        },
-        {
-          "ref": "rmarkdown",
-          "type": "suggests",
-          "package": "rmarkdown",
-          "op": "",
-          "version": ""
-        },
-        {
-          "ref": "testthat",
-          "type": "suggests",
-          "package": "testthat",
-          "op": ">=",
-          "version": "3.0.0"
-        }
-      ],
-      "vignettes": false,
-      "needscompilation": false,
-      "metadata": {
-        "RemoteType": "standard",
-        "RemotePkgRef": "coro",
-        "RemoteRef": "coro",
-        "RemoteRepos": "https://packagemanager.posit.co/cran/2026-12-13",
-        "RemotePkgPlatform": "source",
-        "RemoteSha": "1.1.0"
-      },
-      "sources": ["https://packagemanager.posit.co/cran/2026-12-13/src/contrib/coro_1.1.0.tar.gz", "https://packagemanager.posit.co/cran/2026-12-13/src/contrib/Archive/coro/coro_1.1.0.tar.gz"],
-      "target": "src/contrib/coro_1.1.0.tar.gz",
-      "platform": "source",
-      "rversion": "*",
-      "directpkg": false,
-      "license": "MIT + file LICENSE",
-      "sha256": "6c9a498006a8ead71ce1a12c492d663481e88cb6805b52bfb1cd688248716acf",
-      "filesize": 62513,
-      "dep_types": ["Depends", "Imports", "LinkingTo"],
-      "params": [],
-      "install_args": [],
-      "repotype": "cran",
-      "sysreqs": ""
-    },
-    {
       "ref": "cpp11",
       "package": "cpp11",
       "version": "0.5.5",
@@ -3217,257 +2958,6 @@
       "license": "MIT + file LICENSE",
       "sha256": "da1782bce5c1baf1cf8c69877078db51fabf2693a393b55ff044fd2e32966873",
       "filesize": 5849,
-      "dep_types": ["Depends", "Imports", "LinkingTo"],
-      "params": [],
-      "install_args": [],
-      "repotype": "cran",
-      "sysreqs": ""
-    },
-    {
-      "ref": "ellmer",
-      "package": "ellmer",
-      "version": "0.5.2",
-      "type": "standard",
-      "direct": false,
-      "binary": false,
-      "dependencies": ["R6", "S7", "cli", "coro", "glue", "httr2", "jsonlite", "later", "lifecycle", "promises", "rlang", "tibble", "vctrs"],
-      "deps": [
-        {
-          "ref": "R",
-          "type": "depends",
-          "package": "R",
-          "op": ">=",
-          "version": "4.1"
-        },
-        {
-          "ref": "R6",
-          "type": "imports",
-          "package": "R6",
-          "op": "",
-          "version": ""
-        },
-        {
-          "ref": "S7",
-          "type": "imports",
-          "package": "S7",
-          "op": ">=",
-          "version": "0.2.0"
-        },
-        {
-          "ref": "cli",
-          "type": "imports",
-          "package": "cli",
-          "op": "",
-          "version": ""
-        },
-        {
-          "ref": "connectcreds",
-          "type": "suggests",
-          "package": "connectcreds",
-          "op": "",
-          "version": ""
-        },
-        {
-          "ref": "coro",
-          "type": "imports",
-          "package": "coro",
-          "op": ">=",
-          "version": "1.1.0"
-        },
-        {
-          "ref": "curl",
-          "type": "suggests",
-          "package": "curl",
-          "op": ">=",
-          "version": "6.0.1"
-        },
-        {
-          "ref": "gargle",
-          "type": "suggests",
-          "package": "gargle",
-          "op": "",
-          "version": ""
-        },
-        {
-          "ref": "glue",
-          "type": "imports",
-          "package": "glue",
-          "op": "",
-          "version": ""
-        },
-        {
-          "ref": "httr2",
-          "type": "imports",
-          "package": "httr2",
-          "op": ">=",
-          "version": "1.2.3"
-        },
-        {
-          "ref": "jose",
-          "type": "suggests",
-          "package": "jose",
-          "op": "",
-          "version": ""
-        },
-        {
-          "ref": "jsonlite",
-          "type": "imports",
-          "package": "jsonlite",
-          "op": "",
-          "version": ""
-        },
-        {
-          "ref": "knitr",
-          "type": "suggests",
-          "package": "knitr",
-          "op": "",
-          "version": ""
-        },
-        {
-          "ref": "later",
-          "type": "imports",
-          "package": "later",
-          "op": ">=",
-          "version": "1.4.0"
-        },
-        {
-          "ref": "lifecycle",
-          "type": "imports",
-          "package": "lifecycle",
-          "op": "",
-          "version": ""
-        },
-        {
-          "ref": "magick",
-          "type": "suggests",
-          "package": "magick",
-          "op": "",
-          "version": ""
-        },
-        {
-          "ref": "openssl",
-          "type": "suggests",
-          "package": "openssl",
-          "op": "",
-          "version": ""
-        },
-        {
-          "ref": "otel",
-          "type": "suggests",
-          "package": "otel",
-          "op": ">=",
-          "version": "0.2.0"
-        },
-        {
-          "ref": "otelsdk",
-          "type": "suggests",
-          "package": "otelsdk",
-          "op": ">=",
-          "version": "0.2.0"
-        },
-        {
-          "ref": "paws.common",
-          "type": "suggests",
-          "package": "paws.common",
-          "op": "",
-          "version": ""
-        },
-        {
-          "ref": "png",
-          "type": "suggests",
-          "package": "png",
-          "op": "",
-          "version": ""
-        },
-        {
-          "ref": "promises",
-          "type": "imports",
-          "package": "promises",
-          "op": ">=",
-          "version": "1.5.0"
-        },
-        {
-          "ref": "rlang",
-          "type": "imports",
-          "package": "rlang",
-          "op": ">=",
-          "version": "1.3.0"
-        },
-        {
-          "ref": "rmarkdown",
-          "type": "suggests",
-          "package": "rmarkdown",
-          "op": "",
-          "version": ""
-        },
-        {
-          "ref": "shiny",
-          "type": "suggests",
-          "package": "shiny",
-          "op": "",
-          "version": ""
-        },
-        {
-          "ref": "shinychat",
-          "type": "suggests",
-          "package": "shinychat",
-          "op": ">=",
-          "version": "0.3.0"
-        },
-        {
-          "ref": "testthat",
-          "type": "suggests",
-          "package": "testthat",
-          "op": ">=",
-          "version": "3.0.0"
-        },
-        {
-          "ref": "tibble",
-          "type": "imports",
-          "package": "tibble",
-          "op": "",
-          "version": ""
-        },
-        {
-          "ref": "vcr",
-          "type": "suggests",
-          "package": "vcr",
-          "op": ">=",
-          "version": "2.0.0"
-        },
-        {
-          "ref": "vctrs",
-          "type": "imports",
-          "package": "vctrs",
-          "op": "",
-          "version": ""
-        },
-        {
-          "ref": "withr",
-          "type": "suggests",
-          "package": "withr",
-          "op": "",
-          "version": ""
-        }
-      ],
-      "vignettes": false,
-      "needscompilation": false,
-      "metadata": {
-        "RemoteType": "standard",
-        "RemotePkgRef": "ellmer",
-        "RemoteRef": "ellmer",
-        "RemoteRepos": "https://packagemanager.posit.co/cran/2026-12-13",
-        "RemotePkgPlatform": "source",
-        "RemoteSha": "0.5.2"
-      },
-      "sources": ["https://packagemanager.posit.co/cran/2026-12-13/src/contrib/ellmer_0.5.2.tar.gz", "https://packagemanager.posit.co/cran/2026-12-13/src/contrib/Archive/ellmer/ellmer_0.5.2.tar.gz"],
-      "target": "src/contrib/ellmer_0.5.2.tar.gz",
-      "platform": "source",
-      "rversion": "*",
-      "directpkg": false,
-      "license": "MIT + file LICENSE",
-      "sha256": "5f150068eb0978d254611a09962342f0bceffef938a8c8c1d261ef1482f870a1",
-      "filesize": 3436906,
       "dep_types": ["Depends", "Imports", "LinkingTo"],
       "params": [],
       "install_args": [],
@@ -6098,159 +5588,6 @@
       "sysreqs": ""
     },
     {
-      "ref": "mcptools",
-      "package": "mcptools",
-      "version": "1.0.3",
-      "type": "standard",
-      "direct": false,
-      "binary": false,
-      "dependencies": ["cli", "ellmer", "httpuv", "httr2", "jsonlite", "nanonext", "openssl", "processx", "promises", "rlang", "yaml"],
-      "deps": [
-        {
-          "ref": "R",
-          "type": "depends",
-          "package": "R",
-          "op": ">=",
-          "version": "4.1.0"
-        },
-        {
-          "ref": "callr",
-          "type": "suggests",
-          "package": "callr",
-          "op": "",
-          "version": ""
-        },
-        {
-          "ref": "cli",
-          "type": "imports",
-          "package": "cli",
-          "op": "",
-          "version": ""
-        },
-        {
-          "ref": "ellmer",
-          "type": "imports",
-          "package": "ellmer",
-          "op": ">=",
-          "version": "0.3.0"
-        },
-        {
-          "ref": "httpuv",
-          "type": "imports",
-          "package": "httpuv",
-          "op": "",
-          "version": ""
-        },
-        {
-          "ref": "httr2",
-          "type": "imports",
-          "package": "httr2",
-          "op": ">=",
-          "version": "1.2.3"
-        },
-        {
-          "ref": "jsonlite",
-          "type": "imports",
-          "package": "jsonlite",
-          "op": "",
-          "version": ""
-        },
-        {
-          "ref": "knitr",
-          "type": "suggests",
-          "package": "knitr",
-          "op": "",
-          "version": ""
-        },
-        {
-          "ref": "nanonext",
-          "type": "imports",
-          "package": "nanonext",
-          "op": ">=",
-          "version": "1.6.0"
-        },
-        {
-          "ref": "openssl",
-          "type": "imports",
-          "package": "openssl",
-          "op": "",
-          "version": ""
-        },
-        {
-          "ref": "processx",
-          "type": "imports",
-          "package": "processx",
-          "op": "",
-          "version": ""
-        },
-        {
-          "ref": "promises",
-          "type": "imports",
-          "package": "promises",
-          "op": "",
-          "version": ""
-        },
-        {
-          "ref": "rlang",
-          "type": "imports",
-          "package": "rlang",
-          "op": "",
-          "version": ""
-        },
-        {
-          "ref": "rmarkdown",
-          "type": "suggests",
-          "package": "rmarkdown",
-          "op": "",
-          "version": ""
-        },
-        {
-          "ref": "testthat",
-          "type": "suggests",
-          "package": "testthat",
-          "op": ">=",
-          "version": "3.0.0"
-        },
-        {
-          "ref": "withr",
-          "type": "suggests",
-          "package": "withr",
-          "op": "",
-          "version": ""
-        },
-        {
-          "ref": "yaml",
-          "type": "imports",
-          "package": "yaml",
-          "op": "",
-          "version": ""
-        }
-      ],
-      "vignettes": false,
-      "needscompilation": false,
-      "metadata": {
-        "RemoteType": "standard",
-        "RemotePkgRef": "mcptools",
-        "RemoteRef": "mcptools",
-        "RemoteRepos": "https://packagemanager.posit.co/cran/2026-12-13",
-        "RemotePkgPlatform": "source",
-        "RemoteSha": "1.0.3"
-      },
-      "sources": ["https://packagemanager.posit.co/cran/2026-12-13/src/contrib/mcptools_1.0.3.tar.gz", "https://packagemanager.posit.co/cran/2026-12-13/src/contrib/Archive/mcptools/mcptools_1.0.3.tar.gz"],
-      "target": "src/contrib/mcptools_1.0.3.tar.gz",
-      "platform": "source",
-      "rversion": "*",
-      "directpkg": false,
-      "license": "MIT + file LICENSE",
-      "sha256": "0deaf4e6caeed17c7430e754990eda0113c9c8c8ac7a04395342f31fdd1852a2",
-      "filesize": 764170,
-      "dep_types": ["Depends", "Imports", "LinkingTo"],
-      "params": [],
-      "install_args": [],
-      "repotype": "cran",
-      "sysreqs": ""
-    },
-    {
       "ref": "memoise",
       "package": "memoise",
       "version": "2.0.1",
@@ -6442,75 +5779,6 @@
       "install_args": [],
       "repotype": "cran",
       "sysreqs": ""
-    },
-    {
-      "ref": "nanonext",
-      "package": "nanonext",
-      "version": "1.10.4",
-      "type": "standard",
-      "direct": false,
-      "binary": false,
-      "dependencies": [],
-      "deps": [
-        {
-          "ref": "R",
-          "type": "depends",
-          "package": "R",
-          "op": ">=",
-          "version": "3.6"
-        },
-        {
-          "ref": "later",
-          "type": "suggests",
-          "package": "later",
-          "op": "",
-          "version": ""
-        },
-        {
-          "ref": "litedown",
-          "type": "suggests",
-          "package": "litedown",
-          "op": "",
-          "version": ""
-        },
-        {
-          "ref": "promises",
-          "type": "enhances",
-          "package": "promises",
-          "op": "",
-          "version": ""
-        },
-        {
-          "ref": "yaml",
-          "type": "suggests",
-          "package": "yaml",
-          "op": "",
-          "version": ""
-        }
-      ],
-      "vignettes": false,
-      "needscompilation": true,
-      "metadata": {
-        "RemoteType": "standard",
-        "RemotePkgRef": "nanonext",
-        "RemoteRef": "nanonext",
-        "RemoteRepos": "https://packagemanager.posit.co/cran/2026-12-13",
-        "RemotePkgPlatform": "source",
-        "RemoteSha": "1.10.4"
-      },
-      "sources": ["https://packagemanager.posit.co/cran/2026-12-13/src/contrib/nanonext_1.10.4.tar.gz", "https://packagemanager.posit.co/cran/2026-12-13/src/contrib/Archive/nanonext/nanonext_1.10.4.tar.gz"],
-      "target": "src/contrib/nanonext_1.10.4.tar.gz",
-      "platform": "source",
-      "rversion": "*",
-      "directpkg": false,
-      "license": "MIT + file LICENSE",
-      "sha256": "9e49ee84ee159fa735f8c57bd90bf7cfc49de23ee44e3f53666eb138b30b701e",
-      "filesize": 933530,
-      "dep_types": ["Depends", "Imports", "LinkingTo"],
-      "params": [],
-      "install_args": [],
-      "repotype": "cran",
-      "sysreqs": "'libnng' >= 1.12 and 'libmbedtls' >= 3.0 (optional,\n        bundled sources compiled otherwise)"
     },
     {
       "ref": "openssl",
@@ -8762,8 +8030,7 @@
       "rversion": "*",
       "directpkg": false,
       "license": "MIT + file LICENSE",
-      "sha256": "ac3bc0fc0e789510042522e6c4294336c71447be8f6921b5ef78b9a9fb86617d",
-      "filesize": 278508,
+      "filesize": 281707,
       "dep_types": ["Depends", "Imports", "LinkingTo"],
       "params": [],
       "install_args": [],
@@ -10019,8 +9286,7 @@
       "rversion": "*",
       "directpkg": false,
       "license": "MIT + file LICENSE",
-      "sha256": "473989bbef45fd9cd68f68dc317b14c9f42de5cea4b55fd6ba9011f25e0517e9",
-      "filesize": 59899,
+      "filesize": 61462,
       "dep_types": ["Depends", "Imports", "LinkingTo"],
       "params": [],
       "install_args": [],
@@ -10187,124 +9453,6 @@
       "license": "MIT + file LICENSE",
       "sha256": "da80259d5feb5701db24a8507b36f38ba9fd01e3b460e45edc378cb6930933e1",
       "filesize": 86682,
-      "dep_types": ["Depends", "Imports", "LinkingTo"],
-      "params": [],
-      "install_args": [],
-      "repotype": "cran",
-      "sysreqs": ""
-    },
-    {
-      "ref": "S7",
-      "package": "S7",
-      "version": "1.0.1",
-      "type": "standard",
-      "direct": false,
-      "binary": false,
-      "dependencies": [],
-      "deps": [
-        {
-          "ref": "R",
-          "type": "depends",
-          "package": "R",
-          "op": ">=",
-          "version": "4.2.0"
-        },
-        {
-          "ref": "bench",
-          "type": "suggests",
-          "package": "bench",
-          "op": "",
-          "version": ""
-        },
-        {
-          "ref": "callr",
-          "type": "suggests",
-          "package": "callr",
-          "op": "",
-          "version": ""
-        },
-        {
-          "ref": "covr",
-          "type": "suggests",
-          "package": "covr",
-          "op": "",
-          "version": ""
-        },
-        {
-          "ref": "knitr",
-          "type": "suggests",
-          "package": "knitr",
-          "op": "",
-          "version": ""
-        },
-        {
-          "ref": "lifecycle",
-          "type": "suggests",
-          "package": "lifecycle",
-          "op": "",
-          "version": ""
-        },
-        {
-          "ref": "methods",
-          "type": "imports",
-          "package": "methods",
-          "op": "",
-          "version": ""
-        },
-        {
-          "ref": "rmarkdown",
-          "type": "suggests",
-          "package": "rmarkdown",
-          "op": "",
-          "version": ""
-        },
-        {
-          "ref": "testthat",
-          "type": "suggests",
-          "package": "testthat",
-          "op": ">=",
-          "version": "3.3.0"
-        },
-        {
-          "ref": "tibble",
-          "type": "suggests",
-          "package": "tibble",
-          "op": "",
-          "version": ""
-        },
-        {
-          "ref": "utils",
-          "type": "imports",
-          "package": "utils",
-          "op": "",
-          "version": ""
-        },
-        {
-          "ref": "withr",
-          "type": "suggests",
-          "package": "withr",
-          "op": "",
-          "version": ""
-        }
-      ],
-      "vignettes": false,
-      "needscompilation": true,
-      "metadata": {
-        "RemoteType": "standard",
-        "RemotePkgRef": "S7",
-        "RemoteRef": "S7",
-        "RemoteRepos": "https://packagemanager.posit.co/cran/2026-12-13",
-        "RemotePkgPlatform": "source",
-        "RemoteSha": "1.0.1"
-      },
-      "sources": ["https://packagemanager.posit.co/cran/2026-12-13/src/contrib/S7_1.0.1.tar.gz", "https://packagemanager.posit.co/cran/2026-12-13/src/contrib/Archive/S7/S7_1.0.1.tar.gz"],
-      "target": "src/contrib/S7_1.0.1.tar.gz",
-      "platform": "source",
-      "rversion": "*",
-      "directpkg": false,
-      "license": "MIT + file LICENSE",
-      "sha256": "1877cb63ec1a6c5e9b45b3418396d8f1fdb08111677779dea5b63c73df013fc9",
-      "filesize": 352017,
       "dep_types": ["Depends", "Imports", "LinkingTo"],
       "params": [],
       "install_args": [],
@@ -14067,6 +13215,140 @@
       "params": [],
       "install_args": [],
       "repotype": "cran",
+      "sysreqs": ""
+    },
+    {
+      "ref": "dataheld/elf",
+      "package": "elf",
+      "version": "0.0.0.9000",
+      "type": "github",
+      "direct": false,
+      "binary": false,
+      "dependencies": ["checkmate", "cli", "fs", "glue", "options", "pkgload", "purrr", "rlang", "usethis", "withr"],
+      "deps": [
+        {
+          "ref": "checkmate",
+          "type": "Imports",
+          "package": "checkmate",
+          "op": "",
+          "version": ""
+        },
+        {
+          "ref": "cli",
+          "type": "Imports",
+          "package": "cli",
+          "op": "",
+          "version": ""
+        },
+        {
+          "ref": "fs",
+          "type": "Imports",
+          "package": "fs",
+          "op": "",
+          "version": ""
+        },
+        {
+          "ref": "glue",
+          "type": "Imports",
+          "package": "glue",
+          "op": "",
+          "version": ""
+        },
+        {
+          "ref": "options",
+          "type": "Imports",
+          "package": "options",
+          "op": "",
+          "version": ""
+        },
+        {
+          "ref": "pkgload",
+          "type": "Imports",
+          "package": "pkgload",
+          "op": "",
+          "version": ""
+        },
+        {
+          "ref": "purrr",
+          "type": "Imports",
+          "package": "purrr",
+          "op": "",
+          "version": ""
+        },
+        {
+          "ref": "rlang",
+          "type": "Imports",
+          "package": "rlang",
+          "op": "",
+          "version": ""
+        },
+        {
+          "ref": "usethis",
+          "type": "Imports",
+          "package": "usethis",
+          "op": "",
+          "version": ""
+        },
+        {
+          "ref": "withr",
+          "type": "Imports",
+          "package": "withr",
+          "op": "",
+          "version": ""
+        },
+        {
+          "ref": "rstudioapi",
+          "type": "Suggests",
+          "package": "rstudioapi",
+          "op": "",
+          "version": ""
+        },
+        {
+          "ref": "shinytest2",
+          "type": "Suggests",
+          "package": "shinytest2",
+          "op": "",
+          "version": ""
+        },
+        {
+          "ref": "testthat",
+          "type": "Suggests",
+          "package": "testthat",
+          "op": ">=",
+          "version": "3.0.0"
+        },
+        {
+          "ref": "rmarkdown",
+          "type": "Config/Needs/website",
+          "package": "rmarkdown",
+          "op": "",
+          "version": ""
+        }
+      ],
+      "vignettes": false,
+      "needscompilation": true,
+      "metadata": {
+        "RemoteType": "github",
+        "RemoteHost": "api.github.com",
+        "RemoteRepo": "elf",
+        "RemoteUsername": "dataheld",
+        "RemotePkgRef": "dataheld/elf",
+        "RemoteRef": "HEAD",
+        "RemoteSha": "8340bb4d020e7648bbdf128c82c2129f76ad843c",
+        "GithubRepo": "elf",
+        "GithubUsername": "dataheld",
+        "GithubRef": "HEAD",
+        "GithubSHA1": "8340bb4d020e7648bbdf128c82c2129f76ad843c"
+      },
+      "sources": ["https://api.github.com/repos/dataheld/elf/zipball/8340bb4d020e7648bbdf128c82c2129f76ad843c"],
+      "target": "src/contrib/elf_0.0.0.9000_8340bb4.tar.gz",
+      "platform": "source",
+      "rversion": "*",
+      "directpkg": false,
+      "license": "file LICENSE",
+      "dep_types": ["Depends", "Imports", "LinkingTo"],
+      "params": [],
+      "install_args": [],
       "sysreqs": ""
     },
     {
