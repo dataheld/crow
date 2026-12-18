@@ -6,10 +6,13 @@ pkg_root <- function() {
   normalizePath(path)
 }
 
+#' A package using crow, which is not installed.
+#' Under R CMD check, shinytest2 would not load it from its source.
 local_module_pkg <- function(label = "Count", .local_envir = parent.frame()) {
   if (!"crow" %in% rownames(utils::installed.packages())) {
     testthat::skip("Needs crow installed, as packages using crow do.")
   }
+  withr::local_envvar(TESTTHAT_IS_CHECKING = NA, .local_envir = .local_envir)
   path <- withr::local_tempdir(.local_envir = .local_envir)
   writeLines(
     c("Package: modpkg", "Version: 0.0.1", "Imports: crow, shiny"),
