@@ -48,7 +48,8 @@
               r-check.environment = testEnvironment;
               r-test.environment = testEnvironment;
             };
-            # Adopts the Worker deployed before cloudflare_worker; drop after one deploy.
+            # Adopts the Worker deployed before cloudflare_worker;
+            # a no-op once the Worker is in the state.
             terranix.terranixConfigurations.deploy.modules = [
               {
                 import = [
