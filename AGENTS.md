@@ -4,11 +4,16 @@ This project's development environment comes from [nullkomma](https://github.com
 Run commands inside its dev shell:
 `direnv exec . <command>`, or `nix develop --command <command>` without direnv.
 `nk` lists the project's workflows;
-`nk <name> [args]` runs one.
-Agents can also use them as MCP tools, from `.mcp.json`.
-Both run in the working tree;
-under `process-compose up`, tasks that rerun on changes may run in a copy,
+`nk <name> [args]` runs one in the working tree.
+Under `process-compose up`, tasks that rerun on changes may run in a copy,
 named in their logs.
+
+Workflows that serve until stopped, such as previews,
+also start their prerequisites.
+Run them in the background,
+read the logs of each process with `process-compose process logs <name>`,
+and stop them with `process-compose down`.
+Each working tree has its own process-compose server.
 
 Check your work locally, from fastest to strictest:
 

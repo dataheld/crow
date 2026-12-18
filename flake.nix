@@ -48,6 +48,17 @@
               r-check.environment = testEnvironment;
               r-test.environment = testEnvironment;
             };
+            # Adopts the Worker deployed before cloudflare_worker; drop after one deploy.
+            terranix.terranixConfigurations.deploy.modules = [
+              {
+                import = [
+                  {
+                    to = "cloudflare_worker.site";
+                    id = "\${var.account_id}/${config.nullkomma.cloudflareSite.worker}";
+                  }
+                ];
+              }
+            ];
           };
       }
     );
