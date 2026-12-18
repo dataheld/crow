@@ -146,7 +146,11 @@ module_test_app <- function(
   checkmate::assert_list(inputs, types = "list")
   checkmate::assert_flag(reactlog)
   if (!is.null(screenshot)) {
-    checkmate::assert_path_for_output(screenshot, TRUE, extension = "png")
+    checkmate::assert_path_for_output(
+      screenshot,
+      overwrite = TRUE,
+      extension = "png"
+    )
     screenshot <- fs::path_abs(screenshot)
   }
   app <- rlang::call2(
