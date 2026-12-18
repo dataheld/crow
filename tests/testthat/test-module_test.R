@@ -155,6 +155,68 @@ test_that("module_test_server() runs the .Rprofile of the package", {
   )
 })
 
+test_that("module_test_app() sets inputs, reports and screenshots", {
+  png <- withr::local_tempfile(fileext = ".png")
+  res <- module_test_app(
+    counter_button_ui,
+    counter_button_server,
+    inputs = list(
+      list(crow_server_args = list(increment_by = 5)),
+      list(`test_object-button` = "click")
+    ),
+    server_args = list(increment_by = shiny::reactiveVal(1L)),
+    screenshot = png,
+    reactlog = TRUE,
+    path = pkg_root()
+  )
+  expect_s3_class(res, "crow_report")
+  expect_no_match(res, "## Error", fixed = TRUE)
+  expect_match(res, "## Return value (evaluated)\n[1] 5", fixed = TRUE)
+  expect_match(res, "## Module outputs\noutput$`test_object-out`", fixed = TRUE)
+  expect_match(res, "input$test_object-button", fixed = TRUE)
+  expect_match(res, paste0("## Screenshot\n", png), fixed = TRUE)
+  expect_true(file.exists(png))
+})
+
+test_that("module_test_app() reports errors of the app and the screenshot", {
+  res <- module_test_app(
+    function(id) NULL,
+    counter_button_server,
+    inputs = list(list(crow_server_args = list(nope = 1))),
+    screenshot = withr::local_tempfile(fileext = ".png"),
+    path = pkg_root()
+  )
+  expect_match(res, "^## Error\n[^#]*screenshot with 0 height")
+  expect_match(
+    res,
+    "## Errors and warnings in the log\n[^#]*Cannot change server argument `nope`"
+  )
+})
+
+test_that("module_test_app() does not take its start limit from the environment", {
+  withr::local_envvar(SHINYTEST2_LOAD_TIMEOUT = "1")
+  expect_no_match(
+    module_test_app(
+      counter_button_ui,
+      counter_button_server,
+      path = pkg_root()
+    ),
+    "## Error",
+    fixed = TRUE
+  )
+})
+
+test_that("module_test_app() runs the .Rprofile of the package", {
+  path <- local_profiled_pkg()
+  withr::local_dir(withr::local_tempdir())
+  writeLines("Sys.setenv(MODPKG_PROFILE = 'caller')", ".Rprofile")
+  expect_match(
+    module_test_app(function(id) NULL, profile_server, path = path),
+    '## Return value (evaluated)\n[1] "package" ""',
+    fixed = TRUE
+  )
+})
+
 test_that("log_problems() keeps whole condition messages", {
   lines <- c(
     "[shiny stderr] Listening on http://127.0.0.1:1234",
