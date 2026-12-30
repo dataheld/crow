@@ -79,12 +79,12 @@
         "pillar": "pillar"
       },
       "locked": {
-        "lastModified": 1797342980,
-        "narHash": "sha256-awWQPvdoVO0Pu03s3BUJdYqXB0jFMD8vJnTiOgoFjNg=",
-        "rev": "5a2fa880cca70107254f0de9eb2665532a926584",
-        "revCount": 310,
+        "lastModified": 1798577622,
+        "narHash": "sha256-tEoiKxQ3Ps4TPh2M7a37YWZBfYvtLByGeGgspFp9S+4=",
+        "rev": "73913956a2be2ede29387dc44a3867bcf2564254",
+        "revCount": 319,
         "type": "tarball",
-        "url": "https://api.flakehub.com/f/pinned/dataheld/maxheld/0.1.310%2Brev-5a2fa880cca70107254f0de9eb2665532a926584/01a27a03-0040-7ef1-aeb5-e3dcf1ac5877/source.tar.gz"
+        "url": "https://api.flakehub.com/f/pinned/dataheld/maxheld/0.1.319%2Brev-73913956a2be2ede29387dc44a3867bcf2564254/01a2c398-bcd5-7902-a0dd-846a3e4e823e/source.tar.gz"
       },
       "original": {
         "type": "tarball",
@@ -110,12 +110,12 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1797125402,
-        "narHash": "sha256-slJytNvXdFu/FBQyRqqU1AQ5BKncl0tQv/tYfo0+hu0=",
-        "rev": "93e159b2eb4521db5e8710e175eec9cbbe4043c5",
-        "revCount": 1131959,
+        "lastModified": 1798433153,
+        "narHash": "sha256-QrYslaqZivGIsnmrhSal4Jb/S4zR0DQvNH4F2uDWxG0=",
+        "rev": "c0e0185d28c3e3e945c9a937dc59cc1f7ea5c684",
+        "revCount": 1133348,
         "type": "tarball",
-        "url": "https://api.flakehub.com/f/pinned/NixOS/nixpkgs/0.2611.1131959%2Brev-93e159b2eb4521db5e8710e175eec9cbbe4043c5/01a27838-02b5-7e42-a6c3-14e8b05de10c/source.tar.gz"
+        "url": "https://api.flakehub.com/f/pinned/NixOS/nixpkgs/0.2611.1133348%2Brev-c0e0185d28c3e3e945c9a937dc59cc1f7ea5c684/01a2c051-caa4-7303-becf-b238cb46037d/source.tar.gz"
       },
       "original": {
         "type": "tarball",
@@ -138,16 +138,15 @@
         "terraform-providers-bin": "terraform-providers-bin",
         "terranix": "terranix",
         "treefmt-nix": "treefmt-nix",
-        "up": "up",
         "uv2nix": "uv2nix"
       },
       "locked": {
-        "lastModified": 1797583159,
-        "narHash": "sha256-Ad5zf/kyt8WiAFk9UvYDUINVcaxDe+fiMeJS2wm4vJk=",
-        "rev": "4587097ca617d7a3493e9b7e3aa2d27605fdfc4c",
-        "revCount": 1045,
+        "lastModified": 1798576053,
+        "narHash": "sha256-V3WuNVrtJ9v8O1vCetDSo+bHIORhGBfU+Cz25Rlf0Z0=",
+        "rev": "623453115c40492741aa5423324400d00b0bdbaf",
+        "revCount": 1162,
         "type": "tarball",
-        "url": "https://api.flakehub.com/f/pinned/dataheld/nullkomma/0.1.1045%2Brev-4587097ca617d7a3493e9b7e3aa2d27605fdfc4c/01a28854-6ba4-70a2-8647-7aee63f85d8f/source.tar.gz"
+        "url": "https://api.flakehub.com/f/pinned/dataheld/nullkomma/0.1.1162%2Brev-623453115c40492741aa5423324400d00b0bdbaf/01a2c383-6807-7e12-8941-f4edd5749dc5/source.tar.gz"
       },
       "original": {
         "type": "tarball",
@@ -174,11 +173,11 @@
     "posit-skills": {
       "flake": false,
       "locked": {
-        "lastModified": 1797273502,
-        "narHash": "sha256-1i9zeXcfnUVddnEH8tK8eCvg1PeWjNX0pRoatLtnYjE=",
+        "lastModified": 1797526046,
+        "narHash": "sha256-EYt+T9ti2QXV+MsMoMSmVWIWEdM+gmP/yqq1e8Ebzrk=",
         "owner": "posit-dev",
         "repo": "skills",
-        "rev": "8150c3d37f4925957081adbe1a1fa4aa2e61408d",
+        "rev": "2cacc6651c71834cdfa2055be63642c743669c2a",
         "type": "github"
       },
       "original": {
@@ -280,11 +279,11 @@
     "terraform-providers-bin": {
       "flake": false,
       "locked": {
-        "lastModified": 1797248391,
-        "narHash": "sha256-DFFuWzZGBB/SOgyLND6es1ZUy2Hwvg5tBFM0+hd0Z08=",
+        "lastModified": 1798521794,
+        "narHash": "sha256-ew4VdzZIt3a5dZu2M849KSh7JHzuxHvKV+QSKxBilU8=",
         "owner": "nix-community",
         "repo": "nixpkgs-terraform-providers-bin",
-        "rev": "610eb4ede865a677a5e8a445a02d781d815dbc49",
+        "rev": "f7f1c465abd27f4c3b9ec1c37158a3975c7358ef",
         "type": "github"
       },
       "original": {
@@ -307,11 +306,11 @@
         "systems": "systems"
       },
       "locked": {
-        "lastModified": 1794690605,
-        "narHash": "sha256-EGpG3et0sMZEVYBV5fsH3zHp40mjPm6xxsTUOhxJKbc=",
+        "lastModified": 1797701801,
+        "narHash": "sha256-Rw5RJBWdYlVCcIcjBF0+Y0pQ6V1ojRReGmNiKjqC87o=",
         "owner": "terranix",
         "repo": "terranix",
-        "rev": "163b78792792fcdf24571856028997d0dd5b2e9a",
+        "rev": "c2430134d3d754ac0da3ff745c25d2cb3d037ccb",
         "type": "github"
       },
       "original": {
@@ -338,30 +337,6 @@
       "original": {
         "type": "tarball",
         "url": "https://flakehub.com/f/numtide/treefmt-nix/0.1.%2A"
-      }
-    },
-    "up": {
-      "inputs": {
-        "flake-schemas": [
-          "nullkomma",
-          "flake-schemas"
-        ],
-        "nixpkgs": [
-          "nullkomma",
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1776825590,
-        "narHash": "sha256-v8Au0RfOD3CpfB208+J+9Wmyak8VBMzvjGMrxZFiGT0=",
-        "rev": "9679e3e9157c510033038497235790cee46e2a18",
-        "revCount": 130,
-        "type": "tarball",
-        "url": "https://api.flakehub.com/f/pinned/DeterminateSystems/up/0.1.130%2Brev-9679e3e9157c510033038497235790cee46e2a18/019db30f-74b2-7d20-90f1-f92b7f56621a/source.tar.gz"
-      },
-      "original": {
-        "type": "tarball",
-        "url": "https://flakehub.com/f/DeterminateSystems/up/0.1.%2A"
       }
     },
     "uv2nix": {
